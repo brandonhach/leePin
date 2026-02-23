@@ -1,0 +1,13 @@
+<div class="bg-base-100 border-b border-base-300 sticky z-40">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="tabs tabs-bordered">
+      <button 
+        *ngFor="let tab of tabs"
+        [class.tab-active]="activeTab === tab.id"
+        class="tab font-semibold"
+        (click)="selectTab(tab.id)">
+        {{ tab.label }}
+      </button>
+    </div>
+  </div>
+</div>

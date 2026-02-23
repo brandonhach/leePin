@@ -1,0 +1,111 @@
+<header class="navbar sticky top-0 z-50 bg-base-100 shadow-md border-b border-base-300">
+  <div class="flex-1">
+    <button (click)="goHome()" class="btn btn-ghost px-0 hover:bg-transparent focus:outline-none">
+      <div class="flex flex-col gap-0 ml-4">
+        <h1 class="text-xl font-bold text-base-900 text-left cursor-pointer hover:text-primary transition">LeePinSwap</h1>
+        <p class="text-xs text-base-600 text-left cursor-pointer hover:text-primary transition">Trade & Collect Pins</p>
+      </div>
+    </button>
+  </div>
+  <div class="flex-none gap-3 mr-4">
+    <!-- Notifications Dropdown -->
+    <div class="dropdown dropdown-end" [class.dropdown-open]="notificationsOpen">
+      <button (click)="toggleNotifications()" class="btn btn-ghost btn-circle btn-sm relative">
+        <i class="fas fa-bell text-lg text-base-600"></i>
+        <span class="badge badge-sm bg-red-500 text-white absolute -top-2 -right-2">{{ notificationCount }}</span>
+      </button>
+      <div *ngIf="notificationsOpen" class="dropdown-content z-[50] bg-base-100 rounded-box shadow-lg border border-base-300 w-80">
+        <div class="p-4 border-b border-base-300">
+          <p class="font-bold">Notifications</p>
+        </div>
+        <div class="divide-y divide-base-300 max-h-96 overflow-y-auto">
+          <div *ngFor="let notif of notifications" 
+               (click)="markNotificationAsRead(notif)"
+               [class.bg-base-200]="!notif.read"
+               class="p-4 hover:bg-base-100 cursor-pointer transition flex justify-between items-start gap-3">
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <i [class]="notif.icon + ' text-primary'"></i>
+                <p class="font-bold text-sm">{{ notif.title }}</p>
+                <span *ngIf="!notif.read" class="badge badge-circle badge-xs badge-primary"></span>
+              </div>
+              <p class="text-xs text-base-600 mt-1">{{ notif.description }}</p>
+              <p class="text-xs text-base-500 mt-1">{{ notif.timestamp }}</p>
+            </div>
+            <button (click)="deleteNotification(notif.id); $event.stopPropagation()" 
+                    class="btn btn-ghost btn-xs text-error">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+        <div *ngIf="notifications.length === 0" class="p-8 text-center text-base-600">
+          <i class="fas fa-inbox text-3xl mb-2"></i>
+          <p class="text-sm">No notifications</p>
+        </div>
+        <div class="p-3 border-t border-base-300 text-center">
+          <a class="text-sm text-primary hover:text-primary-focus cursor-pointer">View All Notifications</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages Dropdown -->
+    <div class="dropdown dropdown-end" [class.dropdown-open]="messagesOpen">
+      <button (click)="toggleMessages()" class="btn btn-ghost btn-circle btn-sm relative">
+        <i class="fas fa-envelope text-lg text-base-600"></i>
+        <span class="badge badge-sm bg-red-500 text-white absolute -top-2 -right-2">{{ messageCount }}</span>
+      </button>
+      <div *ngIf="messagesOpen" class="dropdown-content z-[50] bg-base-100 rounded-box shadow-lg border border-base-300 w-80">
+        <div class="p-4 border-b border-base-300">
+          <p class="font-bold">Messages</p>
+        </div>
+        <div class="divide-y divide-base-300 max-h-96 overflow-y-auto">
+          <div *ngFor="let msg of messages" 
+               (click)="markMessageAsRead(msg)"
+               [class.bg-base-200]="!msg.read"
+               class="p-4 hover:bg-base-100 cursor-pointer transition">
+            <div class="flex items-start gap-3">
+              <div class="relative">
+                <img [src]="msg.avatar" [alt]="msg.sender" class="w-10 h-10 rounded-full object-cover" />
+                <i [class]="msg.icon + ' text-primary text-xs absolute -bottom-0 -right-0 bg-base-100 rounded-full p-1'" *ngIf="!msg.read"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-bold text-sm">{{ msg.sender }}</p>
+                <p class="text-xs text-base-600 truncate">{{ msg.preview }}</p>
+                <p class="text-xs text-base-500 mt-1">{{ msg.timestamp }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="messages.length === 0" class="p-8 text-center text-base-600">
+          <i class="fas fa-inbox text-3xl mb-2"></i>
+          <p class="text-sm">No messages</p>
+        </div>
+        <div class="p-3 border-t border-base-300 text-center">
+          <a class="text-sm text-primary hover:text-primary-focus cursor-pointer">View All Messages</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Listing Button -->
+    <button class="btn btn-primary btn-circle bg-base-100 border-none btn-sm" (click)="openCreateListing()">
+      <i class="fas fa-plus text-lg"></i>
+    </button>
+
+    <!-- User Profile Menu -->
+    <div class="dropdown dropdown-end" [class.dropdown-open]="userMenuOpen">
+      <button class="btn btn-ghost btn-circle btn-sm relative" (click)="toggleUserMenu()">
+        <img src="https://media.licdn.com/dms/image/v2/D4E03AQFAfDCFW9DVYA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1723082083633?e=2147483647&v=beta&t=sGPTJw05SLVMW_hnTWrJ0RJToxwVNEDf9HQZK9z5twg" alt="User Avatar" class="w-8 h-8 rounded-full object-cover" />
+        <div class="absolute -bottom-1 -right-1 bg-white rounded-full w-4 h-4 flex items-center justify-center border border-base-300 shadow-sm">
+          <i class="fas fa-chevron-down text-xs text-base-600"></i>
+        </div>
+      </button>
+      <ul *ngIf="userMenuOpen" class="dropdown-content z-[50] menu p-2 shadow bg-base-100 rounded-box w-52">
+        <li><a (click)="navigateTo('/profile')">My Profile</a></li>
+        <li><a (click)="navigateTo('/my-listings')">My Listings</a></li>
+        <li><a (click)="navigateTo('/settings')">Settings</a></li>
+        <li><hr class="my-1"></li>
+        <li><a>Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</header>

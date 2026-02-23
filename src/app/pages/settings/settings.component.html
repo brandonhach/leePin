@@ -1,0 +1,272 @@
+<app-header></app-header>
+
+<div class="bg-base-100 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold mb-2">Settings</h1>
+      <p class="text-base-600">Manage your account preferences and privacy settings</p>
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="saveSuccess" class="alert alert-success mb-6">
+      <i class="fas fa-check-circle"></i>
+      <span>Settings saved successfully!</span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs tabs-bordered mb-6">
+      <button 
+        [class.tab-active]="currentTab === 'notifications'"
+        class="tab font-semibold"
+        (click)="currentTab = 'notifications'">
+        <i class="fas fa-bell mr-2"></i>
+        Notifications
+      </button>
+      <button 
+        [class.tab-active]="currentTab === 'privacy'"
+        class="tab font-semibold"
+        (click)="currentTab = 'privacy'">
+        <i class="fas fa-shield mr-2"></i>
+        Privacy
+      </button>
+      <button 
+        [class.tab-active]="currentTab === 'security'"
+        class="tab font-semibold"
+        (click)="currentTab = 'security'">
+        <i class="fas fa-lock mr-2"></i>
+        Security
+      </button>
+      <button 
+        [class.tab-active]="currentTab === 'preferences'"
+        class="tab font-semibold"
+        (click)="currentTab = 'preferences'">
+        <i class="fas fa-sliders mr-2"></i>
+        Preferences
+      </button>
+      <button 
+        [class.tab-active]="currentTab === 'data'"
+        class="tab font-semibold"
+        (click)="currentTab = 'data'">
+        <i class="fas fa-database mr-2"></i>
+        Data
+      </button>
+    </div>
+
+    <!-- Notifications Tab -->
+    <div *ngIf="currentTab === 'notifications'" class="space-y-6">
+      <div class="bg-base-100 rounded-lg shadow-md border border-base-300 p-6">
+        <h3 class="text-xl font-bold mb-6">Notification Preferences</h3>
+        
+        <div class="space-y-4">
+          <label class="flex items-center gap-3 p-3 hover:bg-base-200 rounded-lg transition">
+            <input 
+              [(ngModel)]="settings.emailNotifications" 
+              type="checkbox" 
+              class="checkbox" />
+            <div class="flex-1">
+              <p class="font-bold">Email Notifications</p>
+              <p class="text-sm text-base-600">Receive email updates about your account</p>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3 hover:bg-base-200 rounded-lg transition">
+            <input 
+              [(ngModel)]="settings.offerNotifications" 
+              type="checkbox" 
+              class="checkbox" />
+            <div class="flex-1">
+              <p class="font-bold">Offer Notifications</p>
+              <p class="text-sm text-base-600">Get notified when you receive offers on your listings</p>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3 hover:bg-base-200 rounded-lg transition">
+            <input 
+              [(ngModel)]="settings.messageNotifications" 
+              type="checkbox" 
+              class="checkbox" />
+            <div class="flex-1">
+              <p class="font-bold">Message Notifications</p>
+              <p class="text-sm text-base-600">Notify me when I receive new messages</p>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3 hover:bg-base-200 rounded-lg transition">
+            <input 
+              [(ngModel)]="settings.newsletter" 
+              type="checkbox" 
+              class="checkbox" />
+            <div class="flex-1">
+              <p class="font-bold">Newsletter</p>
+              <p class="text-sm text-base-600">Subscribe to our weekly newsletter with deals and new listings</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="mt-6 flex gap-2">
+          <button (click)="saveSettings()" class="btn btn-primary">
+            <i class="fas fa-save"></i>
+            Save Preferences
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy Tab -->
+    <div *ngIf="currentTab === 'privacy'" class="space-y-6">
+      <div class="bg-base-100 rounded-lg shadow-md border border-base-300 p-6">
+        <h3 class="text-xl font-bold mb-6">Privacy Settings</h3>
+        
+        <div class="space-y-4">
+          <label class="flex items-center gap-3 p-3 hover:bg-base-200 rounded-lg transition">
+            <input 
+              [(ngModel)]="settings.profileVisibility" 
+              type="checkbox" 
+              class="checkbox" />
+            <div class="flex-1">
+              <p class="font-bold">Public Profile</p>
+              <p class="text-sm text-base-600">Allow other users to view your profile</p>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3 hover:bg-base-200 rounded-lg transition">
+            <input 
+              [(ngModel)]="settings.showRating" 
+              type="checkbox" 
+              class="checkbox" />
+            <div class="flex-1">
+              <p class="font-bold">Show Rating</p>
+              <p class="text-sm text-base-600">Display your seller rating publicly</p>
+            </div>
+          </label>
+
+          <div class="bg-base-200 p-4 rounded-lg">
+            <p class="font-bold mb-2">Blocked Users</p>
+            <p class="text-sm text-base-600 mb-3">Manage users you've blocked</p>
+            <button (click)="blockUser()" class="btn btn-outline btn-sm">
+              <i class="fas fa-ban"></i>
+              Block User
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 flex gap-2">
+          <button (click)="saveSettings()" class="btn btn-primary">
+            <i class="fas fa-save"></i>
+            Save Privacy Settings
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Tab -->
+    <div *ngIf="currentTab === 'security'" class="space-y-6">
+      <div class="bg-base-100 rounded-lg shadow-md border border-base-300 p-6">
+        <h3 class="text-xl font-bold mb-6">Security Settings</h3>
+        
+        <div class="space-y-4">
+          <div class="bg-base-200 p-4 rounded-lg">
+            <p class="font-bold mb-2">Password</p>
+            <p class="text-sm text-base-600 mb-3">Change your password regularly to keep your account secure</p>
+            <button (click)="resetPassword()" class="btn btn-outline btn-sm">
+              <i class="fas fa-key"></i>
+              Change Password
+            </button>
+          </div>
+
+          <div class="bg-base-200 p-4 rounded-lg">
+            <p class="font-bold mb-2">Two-Factor Authentication</p>
+            <p class="text-sm text-base-600 mb-3">Add an extra layer of security to your account</p>
+            <button (click)="enableTwoFactor()" class="btn btn-outline btn-sm">
+              <i class="fas fa-shield-alt"></i>
+              Enable 2FA
+            </button>
+          </div>
+
+          <div class="bg-base-200 p-4 rounded-lg">
+            <p class="font-bold mb-2">Active Sessions</p>
+            <p class="text-sm text-base-600 mb-3">View and manage your active sessions</p>
+            <button class="btn btn-outline btn-sm">
+              <i class="fas fa-laptop"></i>
+              View Sessions
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preferences Tab -->
+    <div *ngIf="currentTab === 'preferences'" class="space-y-6">
+      <div class="bg-base-100 rounded-lg shadow-md border border-base-300 p-6">
+        <h3 class="text-xl font-bold mb-6">General Preferences</h3>
+        
+        <div class="space-y-4">
+          <div>
+            <label class="label">
+              <span class="label-text font-bold">Language</span>
+            </label>
+            <select [(ngModel)]="settings.language" class="select select-bordered w-full">
+              <option *ngFor="let lang of languages" [value]="lang.toLowerCase()">{{ lang }}</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="label">
+              <span class="label-text font-bold">Theme</span>
+            </label>
+            <div class="flex gap-2 flex-wrap">
+              <button 
+                *ngFor="let theme of themes"
+                (click)="changeTheme(theme)"
+                [class.btn-primary]="settings.theme === theme.toLowerCase()"
+                [class.btn-outline]="settings.theme !== theme.toLowerCase()"
+                class="btn btn-sm">
+                {{ theme }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex gap-2">
+          <button (click)="saveSettings()" class="btn btn-primary">
+            <i class="fas fa-save"></i>
+            Save Preferences
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Tab -->
+    <div *ngIf="currentTab === 'data'" class="space-y-6">
+      <div class="bg-base-100 rounded-lg shadow-md border border-base-300 p-6">
+        <h3 class="text-xl font-bold mb-6">Data & Account</h3>
+        
+        <div class="space-y-4">
+          <div class="bg-base-200 p-4 rounded-lg">
+            <p class="font-bold mb-2">Download Your Data</p>
+            <p class="text-sm text-base-600 mb-3">Export all your account data in JSON format</p>
+            <button (click)="downloadData()" class="btn btn-outline btn-sm">
+              <i class="fas fa-download"></i>
+              Download Data
+            </button>
+          </div>
+
+          <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>Deleting your account is permanent and cannot be undone</span>
+          </div>
+
+          <div class="bg-error/10 border border-error rounded-lg p-4">
+            <p class="font-bold mb-2 text-error">Delete Account</p>
+            <p class="text-sm text-base-600 mb-3">Permanently delete your account and all associated data</p>
+            <button (click)="deleteAccount()" class="btn btn-error btn-sm">
+              <i class="fas fa-trash"></i>
+              Delete Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

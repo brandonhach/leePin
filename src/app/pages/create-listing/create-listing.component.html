@@ -1,0 +1,219 @@
+<app-header></app-header>
+
+<div class="bg-base-100 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold mb-2">{{ isEditMode ? 'Edit Listing' : 'Create New Listing' }}</h1>
+      <p class="text-base-600">{{ isEditMode ? 'Update your pin listing' : 'Add a new pin to your collection for sale or trade' }}</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="mb-8">
+      <div class="flex justify-between mb-2">
+        <span class="text-sm font-bold">Step {{ currentStep }} of {{ totalSteps }}</span>
+        <span class="text-sm text-base-600">{{ getStepProgress() }}%</span>
+      </div>
+      <progress class="progress progress-primary w-full" [value]="getStepProgress()" max="100"></progress>
+    </div>
+
+    <!-- Form Steps -->
+    <div class="bg-base-100 rounded-lg shadow-md border border-base-300 p-8">
+      <!-- Step 1: Basic Information -->
+      <div *ngIf="currentStep === 1" class="space-y-6 animate-fadeIn">
+        <div>
+          <label class="label">
+            <span class="label-text font-bold">Pin Title *</span>
+          </label>
+          <input 
+            [(ngModel)]="form.title" 
+            type="text" 
+            placeholder="e.g., Cinderella Castle Pin" 
+            class="input input-bordered w-full" />
+          <p class="text-xs text-base-600 mt-1">Be descriptive to help buyers find your pin</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="label">
+              <span class="label-text font-bold">Category *</span>
+            </label>
+            <select [(ngModel)]="form.category" class="select select-bordered w-full">
+              <option value="">Select Category</option>
+              <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="label">
+              <span class="label-text font-bold">Condition *</span>
+            </label>
+            <select [(ngModel)]="form.condition" class="select select-bordered w-full">
+              <option value="">Select Condition</option>
+              <option *ngFor="let cond of conditions" [value]="cond">{{ cond }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="label">
+              <span class="label-text font-bold">Price (USD) *</span>
+            </label>
+            <input 
+              [(ngModel)]="form.price" 
+              type="number" 
+              placeholder="0.00" 
+              class="input input-bordered w-full" />
+          </div>
+
+          <div>
+            <label class="label">
+              <span class="label-text font-bold">Quantity Available</span>
+            </label>
+            <input 
+              [(ngModel)]="form.quantity" 
+              type="number" 
+              placeholder="1" 
+              class="input input-bordered w-full" />
+          </div>
+        </div>
+
+        <div>
+          <label class="label">
+            <span class="label-text font-bold flex items-center gap-2">
+              <input 
+                [(ngModel)]="form.tradeAccepted" 
+                type="checkbox" 
+                class="checkbox" />
+              Accept Trade-in Offers
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Step 2: Description & Images -->
+      <div *ngIf="currentStep === 2" class="space-y-6 animate-fadeIn">
+        <div>
+          <label class="label">
+            <span class="label-text font-bold">Description *</span>
+          </label>
+          <textarea 
+            [(ngModel)]="form.description" 
+            placeholder="Describe your pin in detail. Include any defects, authenticity details, etc." 
+            class="textarea textarea-bordered w-full h-40"></textarea>
+          <p class="text-xs text-base-600 mt-1">Be thorough to reduce buyer questions</p>
+        </div>
+
+        <div>
+          <label class="label">
+            <span class="label-text font-bold">Photos *</span>
+          </label>
+          <div class="border-2 border-dashed border-base-300 rounded-lg p-8 text-center cursor-pointer hover:bg-base-200 transition">
+            <input 
+              type="file" 
+              accept="image/*" 
+              (change)="addImage($event)" 
+              class="hidden" 
+              #fileInput />
+            <div (click)="fileInput.click()">
+              <i class="fas fa-cloud-arrow-up text-4xl text-base-400 mb-2"></i>
+              <p class="font-bold mb-1">Click to upload or drag and drop</p>
+              <p class="text-sm text-base-600">PNG, JPG, GIF up to 10MB</p>
+            </div>
+          </div>
+
+          <!-- Image Previews -->
+          <div *ngIf="form.images.length > 0" class="grid grid-cols-3 md:grid-cols-4 gap-4 mt-4">
+            <div *ngFor="let img of form.images; let i = index" class="relative">
+              <img [src]="img" [alt]="'Preview ' + i" class="w-full h-24 object-cover rounded-lg" />
+              <button 
+                type="button"
+                (click)="removeImage(i)" 
+                class="absolute -top-2 -right-2 btn btn-circle btn-xs btn-error">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          <p *ngIf="form.images.length === 0" class="text-sm text-error mt-2">At least one image is required</p>
+        </div>
+      </div>
+
+      <!-- Step 3: Review & Confirm -->
+      <div *ngIf="currentStep === 3" class="space-y-6 animate-fadeIn">
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle"></i>
+          <span>Review your listing details before publishing</span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div class="bg-base-200 p-4 rounded-lg">
+              <p class="text-sm text-base-600 mb-1">Title</p>
+              <p class="font-bold">{{ form.title }}</p>
+            </div>
+            <div class="bg-base-200 p-4 rounded-lg">
+              <p class="text-sm text-base-600 mb-1">Category</p>
+              <p class="font-bold">{{ form.category }}</p>
+            </div>
+            <div class="bg-base-200 p-4 rounded-lg">
+              <p class="text-sm text-base-600 mb-1">Condition</p>
+              <p class="font-bold">{{ form.condition }}</p>
+            </div>
+            <div class="bg-base-200 p-4 rounded-lg">
+              <p class="text-sm text-base-600 mb-1">Price</p>
+              <p class="font-bold text-2xl text-primary">${{ form.price.toFixed(2) }}</p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm text-base-600 mb-2">Images ({{ form.images.length }})</p>
+            <div *ngIf="form.images.length > 0" class="grid grid-cols-2 gap-2">
+              <img *ngFor="let img of form.images" [src]="img" class="w-full h-20 object-cover rounded-lg" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-base-200 p-4 rounded-lg">
+          <p class="text-sm text-base-600 mb-1">Description</p>
+          <p class="whitespace-pre-wrap">{{ form.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-between gap-4 mt-8">
+      <button 
+        *ngIf="currentStep > 1"
+        (click)="prevStep()" 
+        class="btn btn-outline">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+
+      <div class="flex gap-2">
+        <button (click)="saveDraft()" class="btn btn-ghost gap-2">
+          <i class="fas fa-save"></i>
+          Save as Draft
+        </button>
+
+        <button 
+          *ngIf="currentStep < totalSteps"
+          (click)="nextStep()" 
+          class="btn btn-primary gap-2">
+          Next
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <button 
+          *ngIf="currentStep === totalSteps"
+          (click)="publishListing()" 
+          [disabled]="!validateForm()"
+          class="btn btn-success gap-2">
+          <i class="fas fa-check"></i>
+          Publish Listing
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

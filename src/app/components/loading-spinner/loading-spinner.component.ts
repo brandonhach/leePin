@@ -5,7 +5,6 @@ import { CommonModule } from '@angular/common';
   selector: 'app-loading-spinner',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './loading-spinner.component.html',
-  styleUrl: './loading-spinner.component.css'
+  templateUrl: './loading-spinner.component.html'
 })
 export class LoadingSpinnerComponent {}

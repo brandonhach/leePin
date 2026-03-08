@@ -22,8 +22,7 @@ interface UserProfile {
   selector: 'app-profile',
   standalone: true,
   imports: [CommonModule, FormsModule, HeaderComponent],
-  templateUrl: './profile.component.html',
-  styleUrl: './profile.component.css'
+  templateUrl: './profile.component.html'
 })
 export class ProfileComponent implements OnInit {
   user: UserProfile = {

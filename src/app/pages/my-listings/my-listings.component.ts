@@ -8,8 +8,7 @@ import { Router } from '@angular/router';
   selector: 'app-my-listings',
   standalone: true,
   imports: [CommonModule, HeaderComponent],
-  templateUrl: './my-listings.component.html',
-  styleUrl: './my-listings.component.css'
+  templateUrl: './my-listings.component.html'
 })
 export class MyListingsComponent implements OnInit {
   listings: Pin[] = [];

@@ -14,8 +14,7 @@ export interface FilterOptions {
   selector: 'app-search-filter',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  templateUrl: './search-filter.component.html',
-  styleUrl: './search-filter.component.css'
+  templateUrl: './search-filter.component.html'
 })
 export class SearchFilterComponent {
   @Output() filterChanged = new EventEmitter<FilterOptions>();

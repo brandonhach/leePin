@@ -8,8 +8,7 @@ import { HeaderComponent } from '../../components/header/header.component';
   selector: 'app-pin-detail',
   standalone: true,
   imports: [CommonModule, HeaderComponent],
-  templateUrl: './pin-detail.component.html',
-  styleUrl: './pin-detail.component.css'
+  templateUrl: './pin-detail.component.html'
 })
 export class PinDetailComponent implements OnInit {
   pin: Pin | null = null;

@@ -7,8 +7,7 @@ import { Pin } from '../../models/pin.model';
   selector: 'app-pin-card',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './pin-card.component.html',
-  styleUrl: './pin-card.component.css'
+  templateUrl: './pin-card.component.html'
 })
 export class PinCardComponent {
   @Input() pin!: Pin;

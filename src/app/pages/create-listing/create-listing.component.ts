@@ -19,8 +19,7 @@ interface ListingForm {
   selector: 'app-create-listing',
   standalone: true,
   imports: [CommonModule, FormsModule, HeaderComponent],
-  templateUrl: './create-listing.component.html',
-  styleUrl: './create-listing.component.css'
+  templateUrl: './create-listing.component.html'
 })
 export class CreateListingComponent implements OnInit {
   isEditMode = false;

@@ -20,8 +20,7 @@ import { Pin, Badge } from '../../models/pin.model';
     PinCardComponent,
     LoadingSpinnerComponent
   ],
-  templateUrl: './listings.component.html',
-  styleUrl: './listings.component.css'
+  templateUrl: './listings.component.html'
 })
 export class ListingsComponent implements OnInit {
   pins: Pin[] = [];

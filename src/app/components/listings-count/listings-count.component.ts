@@ -5,8 +5,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-listings-count',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './listings-count.component.html',
-  styleUrl: './listings-count.component.css'
+  templateUrl: './listings-count.component.html'
 })
 export class ListingsCountComponent {
   @Input() count = 182;

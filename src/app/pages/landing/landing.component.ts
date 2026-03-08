@@ -8,7 +8,6 @@ import { HeaderComponent } from '../../components/header/header.component';
   standalone: true,
   imports: [CommonModule, HeaderComponent],
   templateUrl: './landing.component.html',
-  styleUrl: './landing.component.css'
 })
 export class LandingComponent {
   features = [

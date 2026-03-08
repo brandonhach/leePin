@@ -1,143 +1,146 @@
-<app-header></app-header>
 
-<!-- Hero Section -->
-<section class="bg-gradient-to-r from-primary to-secondary text-white">
-  <div class="max-w-7xl mx-auto px-4 py-20 text-center">
-    <h1 class="text-5xl md:text-6xl font-bold mb-6">Welcome to LeePinSwap</h1>
-    <p class="text-xl md:text-2xl mb-8 opacity-90">The ultimate marketplace for pin collectors, traders, and enthusiasts</p>
-    <div class="flex flex-col md:flex-row gap-4 justify-center">
-      <button (click)="explorePins()" class="btn btn-lg btn-ghost text-white hover:bg-white hover:text-primary">
-        <i class="fas fa-search"></i>
-        Explore Pins
-      </button>
-      <button (click)="createListing()" class="btn btn-lg bg-white text-primary hover:bg-gray-100">
-        <i class="fas fa-plus"></i>
-        Sell Your Pins
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- Stats Section -->
-<section class="bg-base-100 py-12">
-  <div class="max-w-7xl mx-auto px-4">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div *ngFor="let stat of stats" class="text-center">
-        <p class="text-3xl font-bold text-primary mb-2">{{ stat.value }}</p>
-        <p class="text-base-600">{{ stat.label }}</p>
+<div>
+  <!-- Hero Section -->
+  <app-header></app-header>
+  <section class="bg-primary text-white">
+    <div class="max-w-7xl mx-auto px-4 py-20 text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">Welcome to LeePinSwap</h1>
+      <p class="text-xl md:text-2xl mb-8 opacity-90">The ultimate marketplace for pin collectors, traders, and enthusiasts</p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <button (click)="explorePins()" class="btn btn-lg btn-ghost text-white hover:bg-white hover:text-primary">
+          <i class="fas fa-search"></i>
+          Explore Pins
+        </button>
+        <button (click)="createListing()" class="btn btn-lg bg-white text-primary hover:bg-gray-100">
+          <i class="fas fa-plus"></i>
+          Sell Your Pins
+        </button>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Features Section -->
-<section class="bg-base-100 py-16">
-  <div class="max-w-7xl mx-auto px-4">
-    <h2 class="text-4xl font-bold text-center mb-12">Why Choose LeePinSwap?</h2>
-    <div class="grid md:grid-cols-4 gap-6">
-      <div *ngFor="let feature of features" class="bg-white rounded-lg shadow-md border border-base-300 p-8 text-center hover:shadow-lg transition">
-        <i [class]="feature.icon + ' text-4xl text-primary mb-4'"></i>
-        <h3 class="text-xl font-bold mb-2">{{ feature.title }}</h3>
-        <p class="text-base-600">{{ feature.description }}</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Categories Section -->
-<section class="bg-base-200 py-16">
-  <div class="max-w-7xl mx-auto px-4">
-    <h2 class="text-4xl font-bold text-center mb-12">Browse by Category</h2>
-    <div class="grid md:grid-cols-4 gap-6">
-      <div 
-        *ngFor="let category of categories"
-        (click)="viewCategory(category.name)"
-        class="bg-white rounded-lg shadow-md border border-base-300 p-8 text-center cursor-pointer hover:shadow-lg transition hover:scale-105 transform duration-200">
-        <i [class]="category.icon + ' text-5xl text-primary mb-4'"></i>
-        <h3 class="text-2xl font-bold mb-2">{{ category.name }}</h3>
-        <p class="text-base-600">{{ category.count }} listings</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- How It Works Section -->
-<section class="bg-base-100 py-16">
-  <div class="max-w-7xl mx-auto px-4">
-    <h2 class="text-4xl font-bold text-center mb-12">How It Works</h2>
-    <div class="steps steps-vertical lg:steps-horizontal w-full">
-      <div class="step step-primary">
-        <div class="step-content">
-          <p class="text-lg font-bold">Create Account</p>
-          <p class="text-sm text-base-600">Sign up and set up your profile</p>
-        </div>
-      </div>
-      <div class="step step-primary">
-        <div class="step-content">
-          <p class="text-lg font-bold">Browse or List</p>
-          <p class="text-sm text-base-600">Find pins or create listings</p>
-        </div>
-      </div>
-      <div class="step step-primary">
-        <div class="step-content">
-          <p class="text-lg font-bold">Connect</p>
-          <p class="text-sm text-base-600">Chat with buyers/sellers</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-content">
-          <p class="text-lg font-bold">Complete Trade</p>
-          <p class="text-sm text-base-600">Ship and confirm delivery</p>
+  <!-- Stats Section -->
+  <section class="bg-base-100 py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div *ngFor="let stat of stats" class="text-center">
+          <p class="text-3xl font-bold text-primary mb-2">{{ stat.value }}</p>
+          <p class="text-base-600">{{ stat.label }}</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Testimonials Section -->
-<section class="bg-base-200 py-16">
-  <div class="max-w-7xl mx-auto px-4">
-    <h2 class="text-4xl font-bold text-center mb-12">What Our Community Says</h2>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div *ngFor="let testimonial of testimonials" class="bg-white rounded-lg shadow-md border border-base-300 p-8">
-        <div class="flex items-center mb-4">
-          <img [src]="testimonial.avatar" [alt]="testimonial.name" class="w-12 h-12 rounded-full mr-4" />
-          <div>
-            <p class="font-bold">{{ testimonial.name }}</p>
-            <p class="text-sm text-base-600">{{ testimonial.role }}</p>
+  <!-- Features Section -->
+  <section class="bg-base-100 py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12">Why Choose LeePinSwap?</h2>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div *ngFor="let feature of features" class="bg-white rounded-lg shadow-md border border-base-300 p-8 text-center hover:shadow-lg transition">
+          <i [class]="feature.icon + ' text-4xl text-primary mb-4'"></i>
+          <h3 class="text-xl font-bold mb-2">{{ feature.title }}</h3>
+          <p class="text-base-600">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="bg-base-200 py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12">Browse by Category</h2>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div 
+          *ngFor="let category of categories"
+          (click)="viewCategory(category.name)"
+          class="bg-white rounded-lg shadow-md border border-base-300 p-8 text-center cursor-pointer hover:shadow-lg transition hover:scale-105 transform duration-200">
+          <i [class]="category.icon + ' text-5xl text-primary mb-4'"></i>
+          <h3 class="text-2xl font-bold mb-2">{{ category.name }}</h3>
+          <p class="text-base-600">{{ category.count }} listings</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="bg-base-100 py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12">How It Works</h2>
+      <div class="steps steps-vertical lg:steps-horizontal w-full">
+        <div class="step step-primary">
+          <div class="step-content">
+            <p class="text-lg font-bold">Create Account</p>
+            <p class="text-sm text-base-600">Sign up and set up your profile</p>
           </div>
         </div>
-        <div class="flex mb-4">
-          <i class="fas fa-star text-yellow-500"></i>
-          <i class="fas fa-star text-yellow-500"></i>
-          <i class="fas fa-star text-yellow-500"></i>
-          <i class="fas fa-star text-yellow-500"></i>
-          <i class="fas fa-star text-yellow-500"></i>
+        <div class="step step-primary">
+          <div class="step-content">
+            <p class="text-lg font-bold">Browse or List</p>
+            <p class="text-sm text-base-600">Find pins or create listings</p>
+          </div>
         </div>
-        <p class="text-base-600 italic">{{ testimonial.message }}</p>
+        <div class="step step-primary">
+          <div class="step-content">
+            <p class="text-lg font-bold">Connect</p>
+            <p class="text-sm text-base-600">Chat with buyers/sellers</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-content">
+            <p class="text-lg font-bold">Complete Trade</p>
+            <p class="text-sm text-base-600">Ship and confirm delivery</p>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CTA Section -->
-<section class="bg-gradient-to-r from-primary to-secondary text-white py-16">
-  <div class="max-w-7xl mx-auto px-4 text-center">
-    <h2 class="text-4xl font-bold mb-6">Ready to Start Trading?</h2>
-    <p class="text-xl mb-8 opacity-90">Join thousands of pin enthusiasts in our thriving community</p>
-    <div class="flex flex-col md:flex-row gap-4 justify-center">
-      <button (click)="explorePins()" class="btn btn-lg btn-ghost text-white hover:bg-white hover:text-primary">
-        Start Browsing
-      </button>
-      <button (click)="createListing()" class="btn btn-lg bg-white text-primary hover:bg-gray-100">
-        List Your Pins
-      </button>
+  <!-- Testimonials Section -->
+  <section class="bg-base-200 py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12">What Our Community Says</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div *ngFor="let testimonial of testimonials" class="bg-white rounded-lg shadow-md border border-base-300 p-8">
+          <div class="flex items-center mb-4">
+            <img [src]="testimonial.avatar" [alt]="testimonial.name" class="w-12 h-12 rounded-full mr-4" />
+            <div>
+              <p class="font-bold">{{ testimonial.name }}</p>
+              <p class="text-sm text-base-600">{{ testimonial.role }}</p>
+            </div>
+          </div>
+          <div class="flex mb-4">
+            <i class="fas fa-star text-yellow-500"></i>
+            <i class="fas fa-star text-yellow-500"></i>
+            <i class="fas fa-star text-yellow-500"></i>
+            <i class="fas fa-star text-yellow-500"></i>
+            <i class="fas fa-star text-yellow-500"></i>
+          </div>
+          <p class="text-base-600 italic">{{ testimonial.message }}</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="bg-gradient-to-r from-primary to-secondary text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold mb-6">Ready to Start Trading?</h2>
+      <p class="text-xl mb-8 opacity-90">Join thousands of pin enthusiasts in our thriving community</p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <button (click)="explorePins()" class="btn btn-lg btn-ghost text-white hover:bg-white hover:text-primary">
+          Start Browsing
+        </button>
+        <button (click)="createListing()" class="btn btn-lg bg-white text-primary hover:bg-gray-100">
+          List Your Pins
+        </button>
+      </div>
+    </div>
+  </section>
+
+</div>
 
 <!-- Footer -->
-<footer class="bg-base-900 text-white py-12">
+<footer class="bg-base-900 text-white py-12 bg-primary">
   <div class="max-w-7xl mx-auto px-4">
     <div class="grid md:grid-cols-4 gap-8 mb-8">
       <div>

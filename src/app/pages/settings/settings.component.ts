@@ -19,8 +19,7 @@ interface SettingsData {
   selector: 'app-settings',
   standalone: true,
   imports: [CommonModule, FormsModule, HeaderComponent],
-  templateUrl: './settings.component.html',
-  styleUrl: './settings.component.css'
+  templateUrl: './settings.component.html'
 })
 export class SettingsComponent implements OnInit {
   currentTab = 'notifications';
